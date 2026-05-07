@@ -1,0 +1,27 @@
+{ "name": "claws-mail-util-pmb",
+  "version": "0.0.0",
+  "description": "Tools for working with the Claws email client.",
+  "keywords": [],
+
+  "author": "M.K. (https://github.com/mk-pmb)",
+  "homepage": "https://github.com/mk-pmb/claws-mail-util-pmb/#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mk-pmb/claws-mail-util-pmb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mk-pmb/claws-mail-util-pmb/issues"
+  },
+  "contributors": [],
+
+  "private": true, "license": "ISC",
+  "directories": { "test": "test" },
+
+  "dependencies": {
+  },
+  "devDependencies": {
+  },
+
+
+  "engines": { "npm": ">=7.0.0", "bash": ">=5.0.0" }
+}
