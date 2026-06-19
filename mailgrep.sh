@@ -6,6 +6,12 @@ function mailgrep_cli_init () {
   export LANG{,UAGE}=en_US.UTF-8  # make error messages search engine-friendly
   local SELFPATH="$(readlink -m -- "$BASH_SOURCE"/..)"
   # cd -- "$SELFPATH" || return $?
+
+  local UNMIME="
+    decode-mime-header-value  $(: from text-transforms-pmb)
+    "
+  UNMIME="$(which $UNMIME |& grep -m 1 -Pe '^/')"
+
   mailgrep_search_all "$@" |& smart-less-pmb +G
 }
 
@@ -50,8 +56,10 @@ function mailgrep_prefix_mail_dates () {
       echo -n "${MAIL_UTS:-0}"
       echo -n $'\t'"$MAIL_FILE"
       for VAL in From Subject ; do
-        VAL="$(echo "$MAIL_HEAD" | sed -nre "s~^$VAL"':\s*~~p' |
-          tr -s '\n\r\t\f ' ' ')"
+        VAL="$(echo "$MAIL_HEAD" | sed -nre "s~^$VAL"':\s*~~p')"
+        [ -z "$UNMIME" ] || [ "${VAL/'=?'/}" == "$VAL" ] ||
+          VAL="$("$UNMIME" "$VAL")"
+        VAL="$(echo "$VAL" | tr -s '\n\r\t\f ' ' ')"
         VAL="${VAL% }"
         echo -n $'\t'"$VAL"
       done
